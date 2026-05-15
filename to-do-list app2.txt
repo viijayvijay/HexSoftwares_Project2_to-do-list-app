@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>HEX SOFTWARES ISPIRE - To-Do List</h2>
+  
+  <input type="text" id="box" placeholder="Enter a task">
+  <button onclick="add()">Add</button>
+  
+  <ul id="list"></ul>
+
+  <script>
+    // 1. Load data from local storage or create empty array
+    let tasks = JSON.parse(localStorage.getItem("hexTasks")) || [];
+
+    // 2. Function to display tasks on the screen
+    function show() {
+      let html = "";
+      for (let i = 0; i < tasks.length; i++) {
+        // Add a strikethrough if the task is done
+        let style = tasks[i].done ? "text-decoration: line-through; color: gray;" : "";
+        
+        html += `<li style="${style}">
+                  ${tasks[i].text} 
+                  <button onclick="toggle(${i})">Done</button>
+                  <button onclick="del(${i})">X</button>
+                </li>`;
+      }
+      document.getElementById("list").innerHTML = html;
+      localStorage.setItem("hexTasks", JSON.stringify(tasks)); // Save data
+    }
+
+    // 3. Function to add a task
+    function add() {
+      let box = document.getElementById("box");
+      if (box.value !== "") {
+        tasks.push({ text: box.value, done: false });
+        box.value = ""; // Clear input
+        show();         // Refresh list
+      }
+    }
+
+    // 4. Mark as completed
+    function toggle(i) { 
+        tasks[i].done = !tasks[i].done; 
+        show(); 
+    }
+
+    // 5. Delete a task
+    function del(i) { 
+        tasks.splice(i, 1); 
+        show(); 
+    }
+
+    // Run when page loads
+    show();
+  </script>
+</body>
+</html>
